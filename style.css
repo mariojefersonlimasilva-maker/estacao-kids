@@ -54,6 +54,15 @@ body {
   );
 }
 
+/* No celular não tem hover: o JS marca o card do meio com .active */
+.card.active {
+  background: radial-gradient(
+    400px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    hsl(var(--color) / 1),
+    rgba(255, 255, 255, 0.12) 40%
+  );
+}
+
 .card_content {
   position: absolute;
   inset: 1px;
@@ -93,9 +102,14 @@ body {
   border-radius: inherit;
   opacity: 0;
   z-index: 2;
+  transition: opacity 0.4s ease;
 }
 
 #cards:hover > .card::before {
+  opacity: 1;
+}
+
+.card.active::before {
   opacity: 1;
 }
 
@@ -144,7 +158,8 @@ a {
 }
 
 /* Ao passar o mouse no segundo card */
-.card:nth-child(2):hover .card_content > i {
+.card:nth-child(2):hover .card_content > i,
+.card:nth-child(2).active .card_content > i {
   background: conic-gradient(
     #4285F4,
     #34A853,
@@ -155,6 +170,17 @@ a {
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* No celular, o ícone também acende com a cor do card */
+.card.active .card_content > i {
+  color: rgba(255, 255, 255, 0.9);
+}
+.card:nth-child(1).active .card_content > i {
+  color: #ff5e8a;
+}
+.card:nth-child(3).active .card_content > i {
+  color: #25d366;
 }
 
 /* ---------- CELULAR ---------- */
